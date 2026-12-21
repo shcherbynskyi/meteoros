@@ -10,12 +10,13 @@ import androidx.navigation.fragment.navArgs
 import appometric.meteoros.R
 import appometric.meteoros.databinding.FragmentForecastDetailBinding
 import appometric.meteoros.util.extensions.dataBinding
+import kotlin.getValue
 
 class ForecastDetailFragment : Fragment() {
 
     private val binding: FragmentForecastDetailBinding by dataBinding(R.layout.fragment_forecast_detail)
     private val viewModel: ForecastViewModel by activityViewModels()
-    private val args: appometric.meteoros.feature.weather.presentation.ForecastDetailFragmentArgs by navArgs()
+    private val args: ForecastDetailFragmentArgs by navArgs()
 
     override fun onCreateView(inflater: LayoutInflater, group: ViewGroup?, state: Bundle?): View {
         binding.forecast = args.forecast

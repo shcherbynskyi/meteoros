@@ -36,7 +36,7 @@ class ForecastFragment : Fragment() {
 
     private fun openForecastDetail(forecast: CityForecastDto) {
         val action =
-            appometric.meteoros.feature.weather.presentation.ForecastFragmentDirections.actionForecastFragmentToForecastDetailFragment(
+            ForecastFragmentDirections.actionForecastFragmentToForecastDetailFragment(
                 forecast
             )
         findNavController().navigate(action)
