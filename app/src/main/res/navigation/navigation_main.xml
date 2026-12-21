@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/forecastFragment"
-        android:name="appometric.meteoros.feature.weather.presentation.ForecastFragment"
+        android:name="appometric.meteoros.weather.presentation.ForecastFragment"
         android:label="ForecastFragment"
         tools:layout="@layout/fragment_forecast">
         <action
@@ -17,12 +17,12 @@
 
     <fragment
         android:id="@+id/forecastDetailFragment"
-        android:name="appometric.meteoros.feature.weather.presentation.ForecastDetailFragment"
+        android:name="appometric.meteoros.weather.presentation.ForecastDetailFragment"
         android:label="ForecastDetailFragment"
         tools:layout="@layout/fragment_forecast_detail">
         <argument
             android:name="forecast"
-            app:argType="appometric.meteoros.feature.weather.domain.entities.CityForecastDto" />
+            app:argType="appometric.meteoros.weather.domain.entities.CityForecastDto" />
     </fragment>
 
 </navigation>

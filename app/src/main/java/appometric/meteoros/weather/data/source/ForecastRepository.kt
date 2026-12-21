@@ -1,10 +1,10 @@
-package appometric.meteoros.feature.weather.data.source
+package appometric.meteoros.weather.data.source
 
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.data.models.LocationApiResponse
-import appometric.meteoros.feature.weather.data.models.PartedForecastApiResponse
-import appometric.meteoros.feature.weather.data.source.remote.GeocodingApi
-import appometric.meteoros.feature.weather.data.source.remote.WeatherApi
+import appometric.meteoros.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.models.LocationApiResponse
+import appometric.meteoros.weather.data.models.PartedForecastApiResponse
+import appometric.meteoros.weather.data.source.remote.GeocodingApi
+import appometric.meteoros.weather.data.source.remote.WeatherApi
 import javax.inject.Inject
 
 class ForecastRepository @Inject constructor(

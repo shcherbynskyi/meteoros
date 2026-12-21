@@ -1,7 +1,7 @@
-package appometric.meteoros.feature.weather.domain.entities
+package appometric.meteoros.weather.domain.entities
 
 import android.os.Parcelable
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.models.ForecastApiResponse
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

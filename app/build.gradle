@@ -8,7 +8,8 @@ plugins {
 }
 
 android {
-    compileSdkVersion 33
+    compileSdkVersion = 34
+
     defaultConfig {
         applicationId "appometric.meteoros"
         minSdkVersion 26
@@ -37,6 +38,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+    namespace 'appometric.meteoros'
 }
 
 dependencies {

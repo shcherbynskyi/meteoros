@@ -1,7 +1,7 @@
-package appometric.meteoros.feature.weather.di
+package appometric.meteoros.weather.di
 
-import appometric.meteoros.feature.weather.data.source.remote.GeocodingApi
-import appometric.meteoros.feature.weather.data.source.remote.WeatherApi
+import appometric.meteoros.weather.data.source.remote.GeocodingApi
+import appometric.meteoros.weather.data.source.remote.WeatherApi
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory

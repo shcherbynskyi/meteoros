@@ -9,7 +9,7 @@
 
         <variable
             name="forecast"
-            type="appometric.meteoros.feature.weather.domain.entities.CityForecastDto" />
+            type="appometric.meteoros.weather.domain.entities.CityForecastDto" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

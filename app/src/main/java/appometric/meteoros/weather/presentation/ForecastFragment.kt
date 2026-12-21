@@ -1,4 +1,4 @@
-package appometric.meteoros.feature.weather.presentation
+package appometric.meteoros.weather.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,8 +9,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import appometric.meteoros.R
 import appometric.meteoros.databinding.FragmentForecastBinding
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.domain.entities.CityForecastDto
 import appometric.meteoros.util.extensions.dataBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -36,8 +35,10 @@ class ForecastFragment : Fragment() {
     }
 
     private fun openForecastDetail(forecast: CityForecastDto) {
-        val action = ForecastFragmentDirections
-            .actionForecastFragmentToForecastDetailFragment(forecast)
+        val action =
+            appometric.meteoros.feature.weather.presentation.ForecastFragmentDirections.actionForecastFragmentToForecastDetailFragment(
+                forecast
+            )
         findNavController().navigate(action)
     }
 

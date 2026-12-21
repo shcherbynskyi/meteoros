@@ -1,8 +1,8 @@
-package appometric.meteoros.feature.weather.domain.usecases
+package appometric.meteoros.weather.domain.usecases
 
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.data.models.LocationApiResponse
-import appometric.meteoros.feature.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.models.LocationApiResponse
+import appometric.meteoros.weather.domain.entities.CityForecastDto
 import javax.inject.Inject
 import kotlin.math.roundToInt
 

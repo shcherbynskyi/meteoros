@@ -1,13 +1,11 @@
-package appometric.meteoros.feature.weather.presentation
+package appometric.meteoros.weather.presentation
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.data.source.ForecastRepository
-import appometric.meteoros.feature.weather.domain.entities.CityForecastDto
-import appometric.meteoros.feature.weather.domain.usecases.SubscribeToCityUseCase
+import appometric.meteoros.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.domain.usecases.SubscribeToCityUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

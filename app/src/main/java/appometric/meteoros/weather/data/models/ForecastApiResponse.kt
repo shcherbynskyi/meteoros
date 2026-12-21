@@ -1,4 +1,4 @@
-package appometric.meteoros.feature.weather.data.models
+package appometric.meteoros.weather.data.models
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName

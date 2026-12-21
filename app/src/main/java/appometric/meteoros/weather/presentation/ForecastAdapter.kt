@@ -1,4 +1,4 @@
-package appometric.meteoros.feature.weather.presentation
+package appometric.meteoros.weather.presentation
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -6,8 +6,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import appometric.meteoros.R
 import appometric.meteoros.databinding.ItemForecastBinding
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.domain.entities.CityForecastDto
 
 class ForecastAdapter(
     val onItemClick: (forecast: CityForecastDto) -> Unit

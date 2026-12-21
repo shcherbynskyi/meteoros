@@ -1,4 +1,4 @@
-package appometric.meteoros.feature.weather.presentation
+package appometric.meteoros.weather.presentation
 
 import android.app.Dialog
 import android.content.Context

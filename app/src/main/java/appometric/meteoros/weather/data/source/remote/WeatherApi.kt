@@ -1,8 +1,8 @@
-package appometric.meteoros.feature.weather.data.source.remote
+package appometric.meteoros.weather.data.source.remote
 
 import appometric.meteoros.App
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.data.models.PartedForecastApiResponse
+import appometric.meteoros.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.models.PartedForecastApiResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
 

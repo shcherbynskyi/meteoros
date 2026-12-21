@@ -1,7 +1,7 @@
-package appometric.meteoros.feature.weather.domain.usecases
+package appometric.meteoros.weather.domain.usecases
 
-import appometric.meteoros.feature.weather.data.models.ForecastApiResponse
-import appometric.meteoros.feature.weather.data.source.ForecastRepository
+import appometric.meteoros.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.source.ForecastRepository
 import javax.inject.Inject
 
 class FetchCurrentForecastUseCase @Inject constructor(
