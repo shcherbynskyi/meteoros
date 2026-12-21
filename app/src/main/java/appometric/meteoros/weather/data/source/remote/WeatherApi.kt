@@ -1,6 +1,6 @@
 package appometric.meteoros.weather.data.source.remote
 
-import appometric.meteoros.App
+import appometric.meteoros.BuildConfig
 import appometric.meteoros.weather.data.models.ForecastApiResponse
 import appometric.meteoros.weather.data.models.PartedForecastApiResponse
 import retrofit2.http.GET
@@ -21,7 +21,7 @@ interface WeatherApi {
         @Query("lat") latitude: Double,
         @Query("lon") longitude: Double,
         @Query("units") unit: String = "metric",
-        @Query("appid") appId: String = App.OPEN_WEATHER_MAP_API_KEY,
+        @Query("appid") appId: String = BuildConfig.OPEN_WEATHER_MAP_API_KEY,
     ): ForecastApiResponse
 
     /**
@@ -38,6 +38,6 @@ interface WeatherApi {
         @Query("lat") latitude: Double,
         @Query("lon") longitude: Double,
         @Query("units") unit: String = "metric",
-        @Query("appid") appId: String = App.OPEN_WEATHER_MAP_API_KEY,
+        @Query("appid") appId: String = BuildConfig.OPEN_WEATHER_MAP_API_KEY,
     ): PartedForecastApiResponse
 }

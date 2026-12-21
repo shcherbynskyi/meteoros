@@ -1,9 +1,23 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.legacy.kapt)
     alias(libs.plugins.hilt)
     alias(libs.plugins.navigation.safeargs)
+}
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun getLocalProperty(name: String): String {
+    return localProperties.getProperty(name)
+        ?: throw GradleException("Missing property: $name")
 }
 
 android {
@@ -17,6 +31,12 @@ android {
 
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField(
+            "String",
+            "OPEN_WEATHER_MAP_API_KEY",
+            "\"${getLocalProperty("OPEN_WEATHER_MAP_API_KEY")}\""
+        )
     }
 
     buildFeatures {
