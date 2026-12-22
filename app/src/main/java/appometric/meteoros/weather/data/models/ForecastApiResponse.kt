@@ -37,11 +37,11 @@ data class Coordinates(
 @Parcelize
 data class SysInfo(
     @SerializedName("country")
-    val country: String,
+    val country: String? = null,
     @SerializedName("sunrise")
-    val sunrise: Long,
+    val sunrise: Long? = null,
     @SerializedName("sunset")
-    val sunset: Long
+    val sunset: Long? = null
 ) : Parcelable
 
 @Parcelize
