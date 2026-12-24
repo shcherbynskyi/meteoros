@@ -82,19 +82,18 @@ dependencies {
     // Compose BOM
     implementation(platform(libs.androidx.compose.bom))
 
-    // Compose UI
     implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
-
-    // Material 3
     implementation(libs.androidx.compose.material3)
-
-    // Compose tooling
+    implementation(libs.androidx.compose.activity)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
-
-    // Compose integration with existing Views
+    implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.runtime.livedata)
 
     implementation(libs.google.material)
     implementation(libs.retrofit)

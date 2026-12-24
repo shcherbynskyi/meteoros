@@ -2,7 +2,7 @@ package appometric.meteoros.weather.presentation
 
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import appometric.meteoros.databinding.ItemForecastBinding
+import appometric.meteoros.databinding.ItemPartedForecastBinding
 import appometric.meteoros.weather.domain.entities.CityForecastDto
 
 class PartedForecastAdapter : RecyclerView.Adapter<ForecastAdapter.ForecastViewHolder>() {
@@ -29,7 +29,7 @@ class PartedForecastAdapter : RecyclerView.Adapter<ForecastAdapter.ForecastViewH
     }
 
     private inner class ForecastViewHolder(
-        private var binding: ItemForecastBinding
+        private var binding: ItemPartedForecastBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(forecast: CityForecastDto) {

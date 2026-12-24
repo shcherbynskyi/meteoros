@@ -7,18 +7,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content">
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/item_parted_forecast_date_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/item_parted_forecast_icon_image_view"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="8dp"
-            android:textSize="11sp"
-            android:fontFamily="@font/roboto_light"
-            android:textColor="#000000"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Mar 21" />
+            app:layout_constraintTop_toBottomOf="@id/item_parted_forecast_time_text_view"
+            tools:src="@drawable/ic_sunny" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/item_parted_forecast_time_text_view"
@@ -32,15 +29,18 @@
             app:layout_constraintTop_toBottomOf="@id/item_parted_forecast_date_text_view"
             tools:text="09:00 AM" />
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/item_parted_forecast_icon_image_view"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/item_parted_forecast_date_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_margin="8dp"
+            android:fontFamily="@font/roboto_light"
+            android:textColor="#000000"
+            android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_parted_forecast_time_text_view"
-            tools:src="@drawable/ic_sunny" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Mar 21" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:layout_width="wrap_content"

@@ -4,7 +4,6 @@ import android.widget.ImageView
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.databinding.BindingAdapter
 import appometric.meteoros.R
-import appometric.meteoros.weather.data.models.Weather
 import com.squareup.picasso.Picasso
 
 @BindingAdapter("app:loadFlagByCountryCode")
@@ -18,8 +17,8 @@ fun ImageView.loadFlagByCountryCode(countryCode: String) {
 }
 
 @BindingAdapter("app:loadIconByWeather")
-fun ImageView.loadIconByWeather(weatherList: List<Weather>) {
-    val weatherIcon  = when (weatherList.firstOrNull()?.description) {
+fun ImageView.loadIconByWeather(weatherDescription: String) {
+    val weatherIcon  = when (weatherDescription) {
         "clear sky" -> R.drawable.ic_sunny
         "few clouds" -> R.drawable.ic_partly_cloudy
         "scattered clouds" -> R.drawable.ic_clouds

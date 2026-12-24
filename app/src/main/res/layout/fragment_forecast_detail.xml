@@ -39,6 +39,7 @@
             app:layout_constraintBottom_toBottomOf="@id/forecast_detail_temperature_text_view"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/forecast_detail_temperature_text_view"
+            app:loadIconByWeather="@{forecast.weatherDescription}"
             tools:src="@drawable/ic_sunny" />
 
         <androidx.appcompat.widget.AppCompatTextView
