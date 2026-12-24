@@ -7,18 +7,15 @@ import android.view.ViewGroup
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
-import androidx.navigation.fragment.findNavController
 import appometric.meteoros.ui.theme.MeteorosTheme
 import appometric.meteoros.weather.domain.entities.CityForecastDto
 import appometric.meteoros.weather.presentation.compose.ForecastRoute
-import appometric.meteoros.weather.presentation.compose.ForecastScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ForecastFragment : Fragment() {
 
-    private val viewModel: ForecastViewModel by activityViewModels()
+//    private val viewModel: ForecastViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -30,10 +27,10 @@ class ForecastFragment : Fragment() {
 
         setContent {
             MeteorosTheme {
-                ForecastRoute(
-                    viewModel = viewModel,
-                    onForecastClick = ::openForecastDetail
-                )
+//                ForecastRoute(
+//                    viewModel = viewModel,
+//                    onForecastClick = ::openForecastDetail
+//                )
             }
         }
     }
@@ -42,6 +39,6 @@ class ForecastFragment : Fragment() {
         val action =
             ForecastFragmentDirections.actionForecastFragmentToForecastDetailFragment(forecast)
 
-        findNavController().navigate(action)
+//        findNavController().navigate(action)
     }
 }

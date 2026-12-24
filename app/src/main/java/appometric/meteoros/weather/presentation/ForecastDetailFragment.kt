@@ -9,12 +9,8 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.navArgs
-import appometric.meteoros.R
-import appometric.meteoros.databinding.FragmentForecastDetailBinding
 import appometric.meteoros.ui.theme.MeteorosTheme
-import appometric.meteoros.util.extensions.dataBinding
 import appometric.meteoros.weather.presentation.compose.ForecastDetailScreen
-import appometric.meteoros.weather.presentation.compose.ForecastRoute
 import kotlin.getValue
 
 class ForecastDetailFragment : Fragment() {

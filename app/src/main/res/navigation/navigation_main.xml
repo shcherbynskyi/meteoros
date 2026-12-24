@@ -8,8 +8,7 @@
     <fragment
         android:id="@+id/forecastFragment"
         android:name="appometric.meteoros.weather.presentation.ForecastFragment"
-        android:label="ForecastFragment"
-        tools:layout="@layout/fragment_forecast">
+        android:label="ForecastFragment">
         <action
             android:id="@+id/action_forecastFragment_to_forecastDetailFragment"
             app:destination="@id/forecastDetailFragment" />
@@ -18,8 +17,7 @@
     <fragment
         android:id="@+id/forecastDetailFragment"
         android:name="appometric.meteoros.weather.presentation.ForecastDetailFragment"
-        android:label="ForecastDetailFragment"
-        tools:layout="@layout/fragment_forecast_detail">
+        android:label="ForecastDetailFragment">
         <argument
             android:name="forecast"
             app:argType="appometric.meteoros.weather.domain.entities.CityForecastDto" />
