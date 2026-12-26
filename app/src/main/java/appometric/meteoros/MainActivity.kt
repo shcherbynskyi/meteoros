@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MeteorosTheme {
                 AppNavigation(
-                    viewModel = forecastViewModel
+                    forecastViewModel = forecastViewModel
                 )
             }
         }
