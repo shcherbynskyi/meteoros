@@ -1,14 +1,31 @@
 package appometric.meteoros
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import appometric.meteoros.navigation.AppNavigation
+import appometric.meteoros.ui.theme.MeteorosTheme
+import appometric.meteoros.weather.presentation.ForecastViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
+
+    private val forecastViewModel: ForecastViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+
+        enableEdgeToEdge()
+
+        setContent {
+            MeteorosTheme {
+                AppNavigation(
+                    forecastViewModel = forecastViewModel
+                )
+            }
+        }
     }
 }

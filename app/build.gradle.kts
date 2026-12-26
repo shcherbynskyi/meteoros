@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.legacy.kapt)
     alias(libs.plugins.hilt)
@@ -22,7 +23,11 @@ fun getLocalProperty(name: String): String {
 
 android {
     namespace = "appometric.meteoros"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "appometric.meteoros"
@@ -40,8 +45,8 @@ android {
     }
 
     buildFeatures {
-        dataBinding = true
         buildConfig = true
+        compose = true
     }
 
     compileOptions {
@@ -72,6 +77,22 @@ dependencies {
     implementation(libs.androidx.navigation.common.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.recyclerview)
+
+    // Compose BOM
+    implementation(platform(libs.androidx.compose.bom))
+
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.activity)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.compose.navigation)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.runtime.livedata)
 
     implementation(libs.google.material)
     implementation(libs.retrofit)

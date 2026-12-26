@@ -15,19 +15,20 @@ class ForecastViewModel @Inject constructor(
     private val subscribeToCityUseCase: SubscribeToCityUseCase,
 ) : ViewModel() {
 
-    private val _forecast: MutableLiveData<CityForecastDto> = MutableLiveData()
-    val forecast: LiveData<CityForecastDto> = _forecast
+    private val _forecasts =
+        MutableLiveData<List<CityForecastDto>>(emptyList())
 
-    fun updateSavedForecasts() {
-        // TODO implement
-    }
+    val forecasts: LiveData<List<CityForecastDto>> = _forecasts
 
     fun fetchForecastByCityName(cityName: String) {
-        if (cityName.isEmpty() || cityName.isBlank()) return
+        if (cityName.isBlank()) return
 
         viewModelScope.launch {
             val cityForecastDto = subscribeToCityUseCase(cityName)
-            _forecast.postValue(cityForecastDto)
+
+            val currentForecasts = _forecasts.value.orEmpty()
+
+            _forecasts.value = currentForecasts + cityForecastDto
         }
     }
 }
