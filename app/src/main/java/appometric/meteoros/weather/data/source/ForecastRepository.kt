@@ -1,8 +1,8 @@
 package appometric.meteoros.weather.data.source
 
-import appometric.meteoros.weather.data.models.ForecastApiResponse
-import appometric.meteoros.weather.data.models.LocationApiResponse
-import appometric.meteoros.weather.data.models.PartedForecastApiResponse
+import appometric.meteoros.weather.data.models.ForecastDto
+import appometric.meteoros.weather.data.models.LocationDto
+import appometric.meteoros.weather.data.models.HourlyForecastDto
 import appometric.meteoros.weather.data.source.remote.GeocodingApi
 import appometric.meteoros.weather.data.source.remote.WeatherApi
 import javax.inject.Inject
@@ -14,14 +14,14 @@ class ForecastRepository @Inject constructor(
 
     suspend fun fetchGeoByCityName(
         cityName: String,
-    ): List<LocationApiResponse> = geocodingApi.fetchGeoByCityName(
+    ): List<LocationDto> = geocodingApi.fetchGeoByCityName(
         cityName = cityName,
     )
 
     suspend fun fetchCurrentForecastByCoordinates(
         longitude: Double,
         latitude: Double,
-    ): ForecastApiResponse = weatherApi.fetchCurrentForecastByCoordinates(
+    ): ForecastDto = weatherApi.fetchCurrentForecastByCoordinates(
         latitude = latitude,
         longitude = longitude,
     )
@@ -29,7 +29,7 @@ class ForecastRepository @Inject constructor(
     suspend fun fetchPartedForecastByCoordinates(
         longitude: Double,
         latitude: Double,
-    ): PartedForecastApiResponse = weatherApi.fetchPartedForecastByCoordinates(
+    ): HourlyForecastDto = weatherApi.fetchPartedForecastByCoordinates(
         latitude = latitude,
         longitude = longitude,
     )

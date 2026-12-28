@@ -104,6 +104,8 @@ dependencies {
 
     implementation(libs.picasso)
 
+    implementation(libs.timber)
+
     implementation(libs.retrofit.converter.gson)
     implementation(libs.retrofit.coroutines.adapter)
 

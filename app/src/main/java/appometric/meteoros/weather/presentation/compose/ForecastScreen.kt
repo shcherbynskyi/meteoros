@@ -13,13 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import appometric.meteoros.ui.theme.MeteorosTheme
-import appometric.meteoros.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.domain.entities.Forecast
 import appometric.meteoros.weather.presentation.compose.preview.previewForecastsList
 
 @Composable
 fun ForecastScreen(
-    forecasts: List<CityForecastDto>,
-    onForecastClick: (CityForecastDto) -> Unit,
+    forecasts: List<Forecast>,
+    onForecastClick: (Forecast) -> Unit,
     onAddForecast: (String) -> Unit
 ) {
 

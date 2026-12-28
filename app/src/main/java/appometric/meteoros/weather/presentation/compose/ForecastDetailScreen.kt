@@ -28,16 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appometric.meteoros.R
-import appometric.meteoros.weather.data.models.ForecastApiResponse
-import appometric.meteoros.weather.data.models.PartedForecastApiResponse
-import appometric.meteoros.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.domain.entities.Forecast
 import appometric.meteoros.weather.presentation.compose.preview.HourlyForecastItem
 import appometric.meteoros.weather.presentation.models.toHourlyForecastUiModel
-import kotlin.collections.listOf
 
 @Composable
 fun ForecastDetailScreen(
-    forecast: CityForecastDto
+    forecast: Forecast
 ) {
 
     Column(
@@ -186,7 +183,7 @@ fun ForecastDetailScreen(
                 ) {
                     items(
                         items = forecast.partedForecast.orEmpty(),
-                        key = { it.timestamp }
+                        key = { it.time }
                     ) { hourlyForecast ->
                         HourlyForecastItem(hourlyForecast.toHourlyForecastUiModel())
                     }

@@ -1,43 +1,46 @@
 package appometric.meteoros.weather.domain.usecases
 
-import appometric.meteoros.weather.data.models.ForecastApiResponse
-import appometric.meteoros.weather.data.models.LocationApiResponse
-import appometric.meteoros.weather.domain.entities.CityForecastDto
+import appometric.meteoros.weather.data.models.ForecastDto
+import appometric.meteoros.weather.data.models.LocationDto
+import appometric.meteoros.weather.domain.entities.Forecast
+import appometric.meteoros.weather.domain.entities.HourlyForecast
+import appometric.meteoros.weather.domain.entities.Location
+import timber.log.Timber
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
 class SubscribeToCityUseCase @Inject constructor(
     private val fetchGeoUseCase: FetchGeoUseCase,
     private val fetchCurrentForecastUseCase: FetchCurrentForecastUseCase,
-    private val fetchPartedForecastUseCase: FetchPartedForecastUseCase,
+    private val fetchHourlyForecastUseCase: FetchHourlyForecastUseCase,
 ) {
 
-    suspend operator fun invoke(cityName: String): CityForecastDto {
+    suspend operator fun invoke(cityName: String): Forecast {
 
         // fetch the city's location if it exists
-        val cityGeo: LocationApiResponse = fetchGeoUseCase(
+        val cityGeo: Location = fetchGeoUseCase(
             cityName = cityName,
         )
 
         // fetch current forecast for the city
-        val cityForecast: ForecastApiResponse = fetchCurrentForecastUseCase(
+        val cityForecast: ForecastDto = fetchCurrentForecastUseCase(
             longitude = cityGeo.longitude,
             latitude = cityGeo.latitude,
         )
 
-        val cityPartedForecast = fetchPartedForecastUseCase(
+        val cityHourlyForecastList: List<HourlyForecast> = fetchHourlyForecastUseCase(
             longitude = cityGeo.longitude,
             latitude = cityGeo.latitude,
         )
 
         // map LocationApiResponse and ForecastApiResponse to CityForecastDto
-        return CityForecastDto(
+        return Forecast(
             cityId = cityForecast.cityId,
             name = cityGeo.name,
             fetchTimestamp = cityForecast.timestamp.toString(),
-            longitude = cityGeo.longitude,
-            latitude = cityGeo.latitude,
-            countryCode = cityGeo.country,
+            longitude = cityForecast.coordinates?.longitude ?: 0.0,
+            latitude = cityForecast.coordinates?.latitude ?: 0.0,
+            countryCode = cityForecast.sysInfo?.country ?: "",
             sunrise = cityForecast.sysInfo?.sunrise.toString(),
             sunset = cityForecast.sysInfo?.sunset.toString(),
             tempCurrent = cityForecast.main?.temp?.roundToInt() ?: 0,
@@ -51,7 +54,7 @@ class SubscribeToCityUseCase @Inject constructor(
             weatherIcon = cityForecast.weather?.firstOrNull()?.icon ?: "",
             windSpeed = cityForecast.wind?.speed?.roundToInt() ?: 0,
             windDegree = cityForecast.wind?.degree?.roundToInt() ?: 0,
-            partedForecast = cityPartedForecast.partedForecastForFiveDays
+            partedForecast = cityHourlyForecastList,
         )
     }
 }
