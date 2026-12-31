@@ -1,6 +1,7 @@
 package appometric.meteoros.weather.presentation.models
 
-import appometric.meteoros.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.models.ForecastDto
+import appometric.meteoros.weather.domain.entities.HourlyForecast
 import kotlin.math.roundToInt
 
 /**
@@ -12,8 +13,8 @@ data class HourlyForecastUiModel(
     val weather: String,
 )
 
-fun ForecastApiResponse.toHourlyForecastUiModel(): HourlyForecastUiModel = HourlyForecastUiModel(
-    time = this.timestamp.toLong(),
-    temperature = this.main?.temp?.roundToInt() ?: 0,
-    weather = this.weather?.firstOrNull()?.description ?: "",
+fun HourlyForecast.toHourlyForecastUiModel(): HourlyForecastUiModel = HourlyForecastUiModel(
+    time = this.time.toLong(),
+    temperature = this.temperature,
+    weather = this.weatherCondition ?: "",
 )

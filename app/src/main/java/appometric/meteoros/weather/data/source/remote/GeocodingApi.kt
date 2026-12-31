@@ -1,7 +1,7 @@
 package appometric.meteoros.weather.data.source.remote
 
 import appometric.meteoros.BuildConfig
-import appometric.meteoros.weather.data.models.LocationApiResponse
+import appometric.meteoros.weather.data.models.LocationDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -19,5 +19,5 @@ interface GeocodingApi {
     suspend fun fetchGeoByCityName(
         @Query("q") cityName: String,
         @Query("appid") appId: String = BuildConfig.OPEN_WEATHER_MAP_API_KEY
-    ): List<LocationApiResponse>
+    ): List<LocationDto>
 }

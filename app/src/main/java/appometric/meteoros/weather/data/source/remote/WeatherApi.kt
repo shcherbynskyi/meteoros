@@ -1,8 +1,8 @@
 package appometric.meteoros.weather.data.source.remote
 
 import appometric.meteoros.BuildConfig
-import appometric.meteoros.weather.data.models.ForecastApiResponse
-import appometric.meteoros.weather.data.models.PartedForecastApiResponse
+import appometric.meteoros.weather.data.models.ForecastDto
+import appometric.meteoros.weather.data.models.HourlyForecastDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -22,7 +22,7 @@ interface WeatherApi {
         @Query("lon") longitude: Double,
         @Query("units") unit: String = "metric",
         @Query("appid") appId: String = BuildConfig.OPEN_WEATHER_MAP_API_KEY,
-    ): ForecastApiResponse
+    ): ForecastDto
 
     /**
      * Method that fetches parted forecast (3 hour forecast for 5 days) for a specific city, judging
@@ -39,5 +39,5 @@ interface WeatherApi {
         @Query("lon") longitude: Double,
         @Query("units") unit: String = "metric",
         @Query("appid") appId: String = BuildConfig.OPEN_WEATHER_MAP_API_KEY,
-    ): PartedForecastApiResponse
+    ): HourlyForecastDto
 }

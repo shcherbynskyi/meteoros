@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class ForecastApiResponse(
+data class ForecastDto(
     @SerializedName("id")
     val cityId: Int = 0,
     @SerializedName("name")
