@@ -2,7 +2,7 @@ package appometric.meteoros.weather.data.models
 
 import com.google.gson.annotations.SerializedName
 
-data class LocationApiResponse(
+data class LocationDto(
     @SerializedName("name")
     val name: String,
     @SerializedName("lat")

@@ -1,11 +1,11 @@
 package appometric.meteoros.weather.domain.entities
 
 import android.os.Parcelable
-import appometric.meteoros.weather.data.models.ForecastApiResponse
+import appometric.meteoros.weather.data.models.ForecastDto
 import kotlinx.parcelize.Parcelize
 
-@Parcelize
-data class CityForecastDto(
+//@Parcelize
+data class Forecast(
     // root
     var cityId: Int = 0,
     var name: String? = "",
@@ -17,8 +17,8 @@ data class CityForecastDto(
 
     // system
     var countryCode: String = "",
-    var sunrise: String = "",
-    var sunset: String = "",
+    var sunrise: Long?,
+    var sunset: Long?,
 
     // main
     var tempCurrent: Int = 0,
@@ -38,5 +38,5 @@ data class CityForecastDto(
     var windDegree: Int = 0,
 
     // parted forecast
-    var partedForecast: List<ForecastApiResponse>? = null
-): Parcelable
+    var partedForecast: List<HourlyForecast>? = null
+)

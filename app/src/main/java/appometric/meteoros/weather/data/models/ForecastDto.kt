@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class ForecastApiResponse(
+data class ForecastDto(
     @SerializedName("id")
     val cityId: Int = 0,
     @SerializedName("name")
@@ -37,11 +37,11 @@ data class Coordinates(
 @Parcelize
 data class SysInfo(
     @SerializedName("country")
-    val country: String,
+    val country: String? = null,
     @SerializedName("sunrise")
-    val sunrise: Long,
+    val sunrise: Long? = null,
     @SerializedName("sunset")
-    val sunset: Long
+    val sunset: Long? = null
 ) : Parcelable
 
 @Parcelize

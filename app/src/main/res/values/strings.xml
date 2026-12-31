@@ -14,7 +14,7 @@
     <string name="forecast_detail_sunset_text">Sunset</string>
 
     <string name="temperature_without_unit">%d°</string>
-    <string name="temperature_in_celsius">%d°C</string>
+    <string name="temperature_in_celsius">%1$d°C</string>
     <string name="temperature_in_fahrenheit">%d°F</string>
 
 </resources>
