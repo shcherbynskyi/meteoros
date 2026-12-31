@@ -17,8 +17,8 @@ data class Forecast(
 
     // system
     var countryCode: String = "",
-    var sunrise: String = "",
-    var sunset: String = "",
+    var sunrise: Long?,
+    var sunset: Long?,
 
     // main
     var tempCurrent: Int = 0,

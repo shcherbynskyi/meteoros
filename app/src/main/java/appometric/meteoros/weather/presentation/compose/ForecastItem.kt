@@ -17,12 +17,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appometric.meteoros.R
 import appometric.meteoros.ui.theme.MeteorosTheme
-import appometric.meteoros.weather.domain.entities.Forecast
-import appometric.meteoros.weather.presentation.compose.preview.previewForecast
+import appometric.meteoros.weather.presentation.compose.preview.previewForecastUiModel
+import appometric.meteoros.weather.presentation.models.ForecastUiModel
 
 @Composable
 fun ForecastItem(
-    forecast: Forecast,
+    forecast: ForecastUiModel,
     onClick: () -> Unit
 ) {
     Row(
@@ -47,7 +47,7 @@ fun ForecastItem(
 
         // City name
         Text(
-            text = forecast.name ?: "",
+            text = forecast.cityName,
             color = MaterialTheme.colorScheme.onSurface,
             fontSize = 16.sp,
             modifier = Modifier.padding(8.dp)
@@ -77,7 +77,7 @@ fun ForecastItem(
 //            modifier = Modifier.padding(16.dp)
 //        )
         Text(
-            text = "${forecast.tempCurrent}°C",
+            text = "${forecast.temperature}°C",
             color = MaterialTheme.colorScheme.onSurface,
             fontSize = 24.sp,
             modifier = Modifier.padding(16.dp)
@@ -105,7 +105,7 @@ fun getWeatherIcon(weatherDescription: String): Int = when (weatherDescription) 
 fun ForecastItemPreview() {
     MeteorosTheme {
         ForecastItem(
-            forecast = previewForecast,
+            forecast = previewForecastUiModel,
             onClick = {},
         )
     }

@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import appometric.meteoros.weather.domain.entities.Forecast
 import appometric.meteoros.weather.domain.usecases.SubscribeToCityUseCase
+import appometric.meteoros.weather.presentation.models.ForecastUiModel
+import appometric.meteoros.weather.presentation.models.toForecastUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -16,9 +18,9 @@ class ForecastViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _forecasts =
-        MutableLiveData<List<Forecast>>(emptyList())
+        MutableLiveData<List<ForecastUiModel>>(emptyList())
 
-    val forecasts: LiveData<List<Forecast>> = _forecasts
+    val forecasts: LiveData<List<ForecastUiModel>> = _forecasts
 
     fun fetchForecastByCityName(cityName: String) {
         if (cityName.isBlank()) return
@@ -26,7 +28,7 @@ class ForecastViewModel @Inject constructor(
         viewModelScope.launch {
             val cityForecast = subscribeToCityUseCase(cityName)
             val currentForecasts = _forecasts.value.orEmpty()
-            _forecasts.value = currentForecasts + cityForecast
+            _forecasts.value = currentForecasts + cityForecast.toForecastUiModel()
         }
     }
 }
